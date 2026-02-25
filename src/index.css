@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-apple-bg text-apple-text-primary font-sans;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-apple-gray-3 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-apple-gray-1;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .card {
+    @apply bg-white rounded-apple-lg shadow-apple;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply shadow-apple-md -translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-apple-blue text-white px-4 py-2 rounded-apple font-medium text-sm
+           transition-all duration-150 ease-out
+           hover:brightness-110 active:brightness-90 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-apple-gray-6 text-apple-text-primary px-4 py-2 rounded-apple font-medium text-sm
+           transition-all duration-150 ease-out
+           hover:bg-apple-gray-5 active:bg-apple-gray-4 active:scale-[0.98];
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 bg-apple-gray-6 border-0 rounded-apple text-sm
+           text-apple-text-primary placeholder-apple-text-tertiary
+           outline-none transition-all duration-150
+           focus:ring-2 focus:ring-apple-blue/30 focus:bg-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+}
